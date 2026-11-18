@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<config>
+    <sections>
+        <carriers>
+            <groups>
+                <clickship_rates translate="label" module="clickship_rates">
+                    <label>ClickShip Real-Time Rates</label>
+                    <frontend_type>text</frontend_type>
+                    <sort_order>1000</sort_order>
+                    <show_in_default>1</show_in_default>
+                    <show_in_website>1</show_in_website>
+                    <show_in_store>1</show_in_store>
+                    <fields>
+                        <active translate="label"><label>Enabled</label><frontend_type>select</frontend_type><source_model>adminhtml/system_config_source_yesno</source_model><sort_order>10</sort_order><show_in_default>1</show_in_default><show_in_website>1</show_in_website><show_in_store>0</show_in_store></active>
+                        <title translate="label"><label>Title</label><frontend_type>text</frontend_type><sort_order>20</sort_order><show_in_default>1</show_in_default><show_in_website>1</show_in_website><show_in_store>1</show_in_store></title>
+                        <marketplace_id translate="label comment"><label>Marketplace ID</label><comment>From ClickShip (e.g. SPD...).</comment><frontend_type>text</frontend_type><sort_order>30</sort_order><show_in_default>1</show_in_default><show_in_website>1</show_in_website><show_in_store>0</show_in_store></marketplace_id>
+                        <show translate="label"><label>Rates shown</label><frontend_type>select</frontend_type><source_model>clickship_rates/source_show</source_model><sort_order>40</sort_order><show_in_default>1</show_in_default><show_in_website>1</show_in_website><show_in_store>0</show_in_store></show>
+                        <promo_enabled translate="label comment"><label>Free shipping promotion</label><comment>From the order amount below: free when the rate is at most the credit, else the rate minus the credit.</comment><frontend_type>select</frontend_type><source_model>adminhtml/system_config_source_yesno</source_model><sort_order>50</sort_order><show_in_default>1</show_in_default><show_in_website>1</show_in_website><show_in_store>0</show_in_store></promo_enabled>
+                        <promo_threshold translate="label"><label>Promotion from order amount</label><frontend_type>text</frontend_type><validate>validate-number</validate><sort_order>60</sort_order><show_in_default>1</show_in_default><show_in_website>1</show_in_website><show_in_store>0</show_in_store><depends><promo_enabled>1</promo_enabled></depends></promo_threshold>
+                        <promo_credit translate="label"><label>Shipping credit</label><frontend_type>text</frontend_type><validate>validate-number</validate><sort_order>70</sort_order><show_in_default>1</show_in_default><show_in_website>1</show_in_website><show_in_store>0</show_in_store><depends><promo_enabled>1</promo_enabled></depends></promo_credit>
+                        <promo_free_title translate="label"><label>Title when free</label><frontend_type>text</frontend_type><sort_order>80</sort_order><show_in_default>1</show_in_default><show_in_website>1</show_in_website><show_in_store>1</show_in_store><depends><promo_enabled>1</promo_enabled></depends></promo_free_title>
+                        <promo_credit_title translate="label"><label>Title with the credit</label><frontend_type>text</frontend_type><sort_order>90</sort_order><show_in_default>1</show_in_default><show_in_website>1</show_in_website><show_in_store>1</show_in_store><depends><promo_enabled>1</promo_enabled></depends></promo_credit_title>
+                        <legacy_id_map translate="label comment"><label>Product ids of the legacy site</label><comment>Data import source code (e.g. ss) whose product ids ClickShip's catalog has. Empty once ClickShip is synced with this site.</comment><frontend_type>text</frontend_type><sort_order>100</sort_order><show_in_default>1</show_in_default><show_in_website>1</show_in_website><show_in_store>0</show_in_store></legacy_id_map>
+                        <sallowspecific translate="label"><label>Ship to Applicable Countries</label><frontend_type>select</frontend_type><frontend_class>shipping-applicable-country</frontend_class><source_model>adminhtml/system_config_source_shipping_allspecificcountries</source_model><sort_order>110</sort_order><show_in_default>1</show_in_default><show_in_website>1</show_in_website><show_in_store>0</show_in_store></sallowspecific>
+                        <specificcountry translate="label"><label>Ship to Specific Countries</label><frontend_type>multiselect</frontend_type><source_model>adminhtml/system_config_source_country</source_model><sort_order>120</sort_order><show_in_default>1</show_in_default><show_in_website>1</show_in_website><show_in_store>0</show_in_store><can_be_empty>1</can_be_empty></specificcountry>
+                        <showmethod translate="label"><label>Show Method if Not Applicable</label><frontend_type>select</frontend_type><source_model>adminhtml/system_config_source_yesno</source_model><sort_order>130</sort_order><show_in_default>1</show_in_default><show_in_website>1</show_in_website><show_in_store>0</show_in_store></showmethod>
+                        <specificerrmsg translate="label"><label>Displayed Error Message</label><frontend_type>textarea</frontend_type><sort_order>140</sort_order><show_in_default>1</show_in_default><show_in_website>1</show_in_website><show_in_store>1</show_in_store></specificerrmsg>
+                        <timeout translate="label"><label>API timeout (seconds)</label><frontend_type>text</frontend_type><validate>validate-digits</validate><sort_order>150</sort_order><show_in_default>1</show_in_default><show_in_website>1</show_in_website><show_in_store>0</show_in_store></timeout>
+                        <sort_order translate="label"><label>Sort Order</label><frontend_type>text</frontend_type><sort_order>160</sort_order><show_in_default>1</show_in_default><show_in_website>1</show_in_website><show_in_store>0</show_in_store></sort_order>
+                    </fields>
+                </clickship_rates>
+            </groups>
+        </carriers>
+    </sections>
+</config>

@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<config>
+    <modules>
+        <Clickship_Rates>
+            <version>2.0.0</version>
+        </Clickship_Rates>
+    </modules>
+    <global>
+        <models>
+            <clickship_rates>
+                <class>Clickship_Rates_Model</class>
+            </clickship_rates>
+        </models>
+        <helpers>
+            <clickship_rates>
+                <class>Clickship_Rates_Helper</class>
+            </clickship_rates>
+        </helpers>
+    </global>
+    <default>
+        <carriers>
+            <clickship_rates>
+                <active>0</active>
+                <model>clickship_rates/carrier</model>
+                <name>Clickship Rates</name>
+                <title>Standard Shipping</title>
+                <marketplace_id></marketplace_id>
+                <api_url>https://app.clickship.com/realtimerates/magento/</api_url>
+                <timeout>12</timeout>
+                <!-- cheapest: one rate (the cheapest service); all: every service ClickShip returns -->
+                <show>cheapest</show>
+                <cache_minutes>15</cache_minutes>
+                <!-- source code of the data import (capital_merge_map) whose product ids ClickShip knows;
+                     empty: send the product ids of this installation -->
+                <legacy_id_map></legacy_id_map>
+                <promo_enabled>0</promo_enabled>
+                <promo_threshold>89</promo_threshold>
+                <promo_credit>20</promo_credit>
+                <promo_free_title>Free Shipping Promo</promo_free_title>
+                <promo_credit_title>Minus $20 free shipping credit</promo_credit_title>
+                <showmethod>0</showmethod>
+                <specificerrmsg>Shipping rates are not available right now. Please try again in a moment or contact us.</specificerrmsg>
+                <sort_order>10</sort_order>
+            </clickship_rates>
+        </carriers>
+    </default>
+</config>

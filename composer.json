@@ -1,0 +1,14 @@
+{
+    "name": "ysrtech/clickship-rates",
+    "description": "OpenMage: ClickShip real-time shipping rates (carrier clickship_rates), maintained for OpenMage 20 / PHP 8.4.",
+    "type": "magento-module",
+    "license": "proprietary",
+    "require": {
+        "magento-hackathon/magento-composer-installer": "*"
+    },
+    "extra": {
+        "map": [
+            ["app", "app"]
+        ]
+    }
+}
