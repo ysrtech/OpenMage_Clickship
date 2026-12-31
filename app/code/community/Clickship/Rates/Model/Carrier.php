@@ -44,7 +44,7 @@ class Clickship_Rates_Model_Carrier extends Mage_Shipping_Model_Carrier_Abstract
 
         $orderAmount = (float) $request->getPackageValue();
         $promo = $this->getConfigFlag('promo_enabled') && $orderAmount >= (float) $this->getConfigData('promo_threshold');
-        $credit = max(0.0, (float) $this->getConfigData('promo_credit'));
+        $credit = $this->_promoCredit($orderAmount);
         foreach ($services as $service) {
             $price = $this->_toBaseCurrency((float) $service['total_price'], (string) ($service['currency'] ?? 'CAD'), $request);
             $method = Mage::getModel('shipping/rate_result_method');
@@ -65,6 +65,16 @@ class Clickship_Rates_Model_Carrier extends Mage_Shipping_Model_Carrier_Abstract
             $result->append($method);
         }
         return $result;
+    }
+
+    /** The promotion's credit: a percent of the order amount when that is set, else the fixed credit. */
+    protected function _promoCredit($orderAmount)
+    {
+        $percent = (float) $this->getConfigData('promo_credit_percent');
+        if ($percent > 0) {
+            return max(0.0, round($orderAmount * $percent / 100, 2));
+        }
+        return max(0.0, (float) $this->getConfigData('promo_credit'));
     }
 
     public function getAllowedMethods()

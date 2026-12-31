@@ -2,7 +2,7 @@
 <config>
     <modules>
         <Clickship_Rates>
-            <version>2.0.0</version>
+            <version>2.1.0</version>
         </Clickship_Rates>
     </modules>
     <global>
@@ -36,6 +36,7 @@
                 <promo_enabled>0</promo_enabled>
                 <promo_threshold>89</promo_threshold>
                 <promo_credit>20</promo_credit>
+                <promo_credit_percent></promo_credit_percent>
                 <promo_free_title>Free Shipping Promo</promo_free_title>
                 <promo_credit_title>Minus $20 free shipping credit</promo_credit_title>
                 <showmethod>0</showmethod>
